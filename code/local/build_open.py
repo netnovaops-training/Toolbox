@@ -57,6 +57,10 @@ def entries_on_branch(branch):
         fields, err = bi.parse_frontmatter(text) if text else (None, "deleted")
         if err or not fields:
             continue
+        # Outcome: a half-written entry on some branch (no title or status yet) is skipped
+        # here instead of crashing the whole OPEN.md rebuild with a KeyError later on.
+        if not fields.get("title") or fields.get("status") not in bi.STATUSES:
+            continue
         fields.update(path=path, ref=branch,
                       updated=git("log", "-1", "--format=%cs", ref, "--", path).strip())
         found.append(fields)
