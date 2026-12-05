@@ -4,3 +4,8 @@
 *.token
 .env
 *secret*
+
+# Python bytecode: build_open.py imports build_index.py, which writes a .pyc next to it.
+# Outcome: it no longer shows up as a change to commit.
+__pycache__/
+*.pyc

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # note.sh - add a quick tagged note and push it in one go.
-# Usage: bash code/mine/note.sh "fixed the Caddy proxy #caddy #networking"
+# Usage: bash code/local/note.sh "fixed the Caddy proxy #caddy #networking"
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"        # run from the repo root, wherever you are
 note="${*:-}"
 if [ -z "$note" ]; then
-  echo 'Usage: bash code/mine/note.sh "your note #tag"'
+  echo 'Usage: bash code/local/note.sh "your note #tag"'
   exit 1
 fi
 
