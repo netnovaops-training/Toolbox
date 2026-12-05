@@ -80,7 +80,10 @@ def entries_on_main():
 def load_prs(argv):
     if "--prs" not in argv:
         return None
-    path = argv[argv.index("--prs") + 1]
+    i = argv.index("--prs") + 1
+    if i >= len(argv):  # "--prs" with no file name: act as if it was not given, not IndexError
+        return None
+    path = argv[i]
     try:
         return {p["headRefName"]: p for p in json.loads(Path(path).read_text(encoding="utf-8"))}
     except (OSError, ValueError, KeyError):

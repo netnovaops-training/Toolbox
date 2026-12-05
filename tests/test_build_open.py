@@ -29,6 +29,10 @@ class EntriesOnBranch(unittest.TestCase):
             found = bo.entries_on_branch("tickets")
         self.assertEqual([e["title"] for e in found], ["ok"])
 
+class LoadPrs(unittest.TestCase):
+    def test_prs_flag_without_file_is_ignored(self):
+        self.assertIsNone(bo.load_prs(["--prs"]))
+
 
 if __name__ == "__main__":
     unittest.main()
