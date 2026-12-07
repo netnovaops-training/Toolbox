@@ -1,0 +1,4 @@
+# Keep shell scripts and the git hook as LF. A CRLF copy fails in bash with
+# "syntax error near unexpected token `do\r'" (new-folders.sh did).
+*.sh text eol=lf
+.githooks/* text eol=lf

@@ -47,6 +47,15 @@ if [ -e "$file" ]; then
   exit 1
 fi
 
+# Outcome: a tech word with | & \ or a newline would break the sed edit below and could
+# write stray text into the entry, so only plain tag characters are accepted.
+for t in "$@"; do
+  if ! printf '%s' "$t" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9+#.-]*$'; then
+    echo "tech word '$t' has odd characters; use letters, numbers, - + # . only"
+    exit 1
+  fi
+done
+
 # tech list from the remaining args, lowercased, e.g. [git, github]
 tech="[]"
 if [ "$#" -gt 0 ]; then

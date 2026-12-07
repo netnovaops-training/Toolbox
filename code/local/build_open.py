@@ -57,6 +57,10 @@ def entries_on_branch(branch):
         fields, err = bi.parse_frontmatter(text) if text else (None, "deleted")
         if err or not fields:
             continue
+        # Outcome: a half-written entry on some branch (no title or status yet) is skipped
+        # here instead of crashing the whole OPEN.md rebuild with a KeyError later on.
+        if not fields.get("title") or fields.get("status") not in bi.STATUSES:
+            continue
         fields.update(path=path, ref=branch,
                       updated=git("log", "-1", "--format=%cs", ref, "--", path).strip())
         found.append(fields)
@@ -76,7 +80,10 @@ def entries_on_main():
 def load_prs(argv):
     if "--prs" not in argv:
         return None
-    path = argv[argv.index("--prs") + 1]
+    i = argv.index("--prs") + 1
+    if i >= len(argv):  # "--prs" with no file name: act as if it was not given, not IndexError
+        return None
+    path = argv[i]
     try:
         return {p["headRefName"]: p for p in json.loads(Path(path).read_text(encoding="utf-8"))}
     except (OSError, ValueError, KeyError):
